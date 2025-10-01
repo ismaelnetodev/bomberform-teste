@@ -1,0 +1,55 @@
+[gd_scene load_steps=8 format=3 uid="uid://cokfru1oive76"]
+
+[ext_resource type="Script" uid="uid://ben5gxf2wok8l" path="res://bomb.gd" id="1_4fn8o"]
+[ext_resource type="Texture2D" uid="uid://bddoi63wci8dc" path="res://bomb1-Sheet.png" id="1_573fp"]
+[ext_resource type="PackedScene" uid="uid://060o7gdevcwq" path="res://fire.tscn" id="2_nfxiy"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4fn8o"]
+atlas = ExtResource("1_573fp")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nfxiy"]
+atlas = ExtResource("1_573fp")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_573fp"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4fn8o")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nfxiy")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_j810f"]
+radius = 6.0
+
+[node name="RigidBody2D" type="RigidBody2D"]
+lock_rotation = true
+script = ExtResource("1_4fn8o")
+explosion_range = 2
+fire_scene = ExtResource("2_nfxiy")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+scale = Vector2(2, 2)
+sprite_frames = SubResource("SpriteFrames_573fp")
+autoplay = "default"
+frame = 1
+frame_progress = 0.16203973
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, 3)
+scale = Vector2(2, 2)
+shape = SubResource("CircleShape2D_j810f")
+
+[node name="Timer" type="Timer" parent="."]
+process_callback = 0
+wait_time = 3.0
+one_shot = true
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
