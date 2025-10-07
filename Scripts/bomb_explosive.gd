@@ -19,6 +19,7 @@ func _process(delta: float) -> void:
 func _on_timer_timeout():
 	self.freeze = true
 	$CollisionShape2D.disabled = true
+	$AudioStreamPlayer2D.play()
 	$AnimationPlayer.play("explode")
 	
 func _on_animation_finished(anim_name):

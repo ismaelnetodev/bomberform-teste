@@ -1,9 +1,10 @@
-[gd_scene load_steps=11 format=3 uid="uid://dop35idx3pk85"]
+[gd_scene load_steps=12 format=3 uid="uid://dop35idx3pk85"]
 
 [ext_resource type="Script" uid="uid://dj3wqbeyhu7in" path="res://Scripts/bomb_explosive.gd" id="1_iduvn"]
 [ext_resource type="Texture2D" uid="uid://crte6fg6ovpoj" path="res://Assets/sheet - bomb.png" id="2_ahq54"]
 [ext_resource type="Texture2D" uid="uid://by84pfiwwcq8x" path="res://Assets/explosion.png" id="3_qwh2x"]
 [ext_resource type="Script" uid="uid://due1kbj63qaqo" path="res://Scripts/hurt_box.gd" id="4_qqjai"]
+[ext_resource type="AudioStream" uid="uid://banbs7da40ouo" path="res://Sounds/8bit_bomb_explosion.wav" id="5_ahq54"]
 
 [sub_resource type="Animation" id="Animation_j5n5k"]
 length = 0.001
@@ -261,3 +262,6 @@ shape = SubResource("CircleShape2D_iduvn")
 wait_time = 3.0
 one_shot = true
 autostart = true
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("5_ahq54")

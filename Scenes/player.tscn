@@ -1,8 +1,10 @@
-[gd_scene load_steps=6 format=3 uid="uid://dy1wedlv8qtei"]
+[gd_scene load_steps=8 format=3 uid="uid://dy1wedlv8qtei"]
 
 [ext_resource type="Script" uid="uid://c06qhbfgvh6kn" path="res://Scripts/PlayerController.gd" id="1_onrkg"]
 [ext_resource type="SpriteFrames" uid="uid://dc8kisjceiiv1" path="res://player2_animations.tres" id="2_i3pqv"]
 [ext_resource type="Script" uid="uid://difkc2h063573" path="res://Scripts/hit_box.gd" id="3_i3pqv"]
+[ext_resource type="AudioStream" uid="uid://bq1w10h40vddf" path="res://Sounds/SFX_Jump_09.wav" id="4_vgqql"]
+[ext_resource type="AudioStream" uid="uid://nr3n8nogdqtq" path="res://Sounds/throw.wav" id="5_fkybt"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_6t5aa"]
 size = Vector2(20.889666, 116.54689)
@@ -43,3 +45,9 @@ shape = SubResource("CapsuleShape2D_i3pqv")
 [node name="Cooldown" type="Timer" parent="."]
 wait_time = 2.0
 one_shot = true
+
+[node name="jump_sound" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("4_vgqql")
+
+[node name="throw_sound" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("5_fkybt")

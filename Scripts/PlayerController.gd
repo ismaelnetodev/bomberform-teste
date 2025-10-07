@@ -61,6 +61,7 @@ func _physics_process(delta: float) -> void:
 	
 	# Handle jump.
 	if Input.is_action_just_pressed("jump_p" + str(player_id)) and is_on_floor():
+		$jump_sound.play()
 		velocity.y = JUMP_VELOCITY
 
 	# Get the input direction and handle the movement/deceleration.
@@ -82,6 +83,7 @@ func _physics_process(delta: float) -> void:
 	
 	if Input.is_action_pressed("place_bomb_p" + str(player_id)):
 		is_charging = true
+		$throw_sound.play()
 		current_throw_force = clamp(current_throw_force + CHARGE_RATE * delta, MIN_THROW_FORCE, MAX_THROW_FORCE)
 		
 	elif Input.is_action_just_released("place_bomb_p" + str(player_id)) and can_throw:
