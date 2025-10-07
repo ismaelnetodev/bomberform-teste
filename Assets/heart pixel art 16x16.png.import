@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dii18fiemodw2"
-path="res://.godot/imported/bomberman_original.png-83d12109b6f1ff15627a681e3771a4fc.ctex"
+uid="uid://wvbpa485uv45"
+path="res://.godot/imported/heart pixel art 16x16.png-0baea7c2e13c9afb745da384aa0d70ed.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://bomberman_original.png"
-dest_files=["res://.godot/imported/bomberman_original.png-83d12109b6f1ff15627a681e3771a4fc.ctex"]
+source_file="res://Assets/heart pixel art 16x16.png"
+dest_files=["res://.godot/imported/heart pixel art 16x16.png-0baea7c2e13c9afb745da384aa0d70ed.ctex"]
 
 [params]
 

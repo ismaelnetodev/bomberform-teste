@@ -1,13 +1,16 @@
-[gd_scene load_steps=10 format=4 uid="uid://bnorld1uo1v1d"]
+[gd_scene load_steps=13 format=4 uid="uid://bnorld1uo1v1d"]
 
-[ext_resource type="Script" uid="uid://dw618rp53t4rr" path="res://main.gd" id="1_h2yge"]
-[ext_resource type="Texture2D" uid="uid://dii18fiemodw2" path="res://bomberman_original.png" id="1_ig7tw"]
-[ext_resource type="PackedScene" uid="uid://dy1wedlv8qtei" path="res://player.tscn" id="2_0xm2m"]
-[ext_resource type="PackedScene" uid="uid://cokfru1oive76" path="res://bomb.tscn" id="2_h2yge"]
-[ext_resource type="Script" uid="uid://chib68dfuhqdb" path="res://camera.gd" id="3_1bvp3"]
+[ext_resource type="Script" uid="uid://dw618rp53t4rr" path="res://Scripts/main.gd" id="1_344ge"]
+[ext_resource type="Texture2D" uid="uid://dii18fiemodw2" path="res://Assets/bomberman_original.png" id="2_ynf5e"]
+[ext_resource type="Script" uid="uid://chib68dfuhqdb" path="res://Scripts/camera.gd" id="3_hptm8"]
+[ext_resource type="PackedScene" uid="uid://dy1wedlv8qtei" path="res://Scenes/player.tscn" id="4_d1ilt"]
+[ext_resource type="SpriteFrames" uid="uid://dlpupf6w08b88" path="res://player1_animations.tres" id="5_6iyac"]
+[ext_resource type="SpriteFrames" uid="uid://dc8kisjceiiv1" path="res://player2_animations.tres" id="6_fdnlq"]
+[ext_resource type="PackedScene" uid="uid://du76xfitlmc7b" path="res://Scenes/player_ui.tscn" id="7_jkdf5"]
+[ext_resource type="Texture2D" uid="uid://wvbpa485uv45" path="res://Assets/heart pixel art 16x16.png" id="8_wsu2k"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_0xm2m"]
-texture = ExtResource("1_ig7tw")
+texture = ExtResource("2_ynf5e")
 0:0/0 = 0
 1:0/0 = 0
 2:0/0 = 0
@@ -337,7 +340,7 @@ physics_layer_0/collision_layer = 1
 sources/0 = SubResource("TileSetAtlasSource_0xm2m")
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_lquwl"]
-texture = ExtResource("1_ig7tw")
+texture = ExtResource("2_ynf5e")
 0:0/0 = 0
 1:0/0 = 0
 2:0/0 = 0
@@ -666,8 +669,12 @@ texture = ExtResource("1_ig7tw")
 physics_layer_0/collision_layer = 1
 sources/0 = SubResource("TileSetAtlasSource_lquwl")
 
-[node name="Main" type="Node2D"]
-script = ExtResource("1_h2yge")
+[node name="Main" type="Node2D" node_paths=PackedStringArray("player1", "player2", "player1_ui", "player2_ui")]
+script = ExtResource("1_344ge")
+player1 = NodePath("Player1")
+player2 = NodePath("Player2")
+player1_ui = NodePath("CanvasLayer/Player1_UI")
+player2_ui = NodePath("CanvasLayer/Player2_UI")
 
 [node name="Borders" type="TileMapLayer" parent="."]
 tile_map_data = PackedByteArray("AAAAAAAAAAADAAMAAAAAAAEAAAADAAMAAAAAAAIAAAADAAMAAAAAAAMAAAADAAMAAAAAAAQAAAADAAMAAAAAAAUAAAADAAMAAAAAAAYAAAADAAMAAAAAAAcAAAADAAMAAAAAAAgAAAADAAMAAAAAAAkAAAADAAMAAAAAAAoAAAADAAMAAAAAAAsAAAADAAMAAAAAAAwAAAADAAMAAAAAAA0AAAADAAMAAAAAAA4AAAADAAMAAAAAAA8AAAADAAMAAAAAABAAAAADAAMAAAAAABEAAAADAAMAAAAAABIAAAADAAMAAAAAABMAAAADAAMAAAAAABQAAAADAAMAAAAAABUAAAADAAMAAAAAABYAAAADAAMAAAAAABcAAAADAAMAAAAAABgAAAADAAMAAAAAABkAAAADAAMAAAAAABoAAAADAAMAAAAAABsAAAADAAMAAAAAABwAAAADAAMAAAAAAB0AAAADAAMAAAAAAB4AAAADAAMAAAAAAB8AAAADAAMAAAABAAAAAAADAAMAAAACAAAAAAADAAMAAAADAAAAAAADAAMAAAAEAAAAAAADAAMAAAAFAAAAAAADAAMAAAAGAAAAAAADAAMAAAAHAAAAAAADAAMAAAAIAAAAAAADAAMAAAAJAAAAAAADAAMAAAAKAAAAAAADAAMAAAALAAAAAAADAAMAAAAMAAAAAAADAAMAAAANAAAAAAADAAMAAAAOAAAAAAADAAMAAAAPAAAAAAADAAMAAAAQAAAAAAADAAMAAAARAAAAAAADAAMAAAASAAAAAAADAAMAAAATAAAAAAADAAMAAAAUAAAAAAADAAMAAAAVAAAAAAADAAMAAAAWAAAAAAADAAMAAAAXAAAAAAADAAMAAAAYAAAAAAADAAMAAAAZAAAAAAADAAMAAAAaACAAAAADAAMAAAAAACAAAAADAAMAAAABACAAAAADAAMAAAACACAAAAADAAMAAAADACAAAAADAAMAAAAEACAAAAADAAMAAAAFACAAAAADAAMAAAAGACAAAAADAAMAAAAHACAAAAADAAMAAAAIACAAAAADAAMAAAAJACAAAAADAAMAAAAKACAAAAADAAMAAAALACAAAAADAAMAAAAMACAAAAADAAMAAAANACAAAAADAAMAAAAOACAAAAADAAMAAAAPACAAAAADAAMAAAAQACAAAAADAAMAAAARACAAAAADAAMAAAASACAAAAADAAMAAAATACAAAAADAAMAAAAUACAAAAADAAMAAAAVACAAAAADAAMAAAAWACAAAAADAAMAAAAXACAAAAADAAMAAAAYACAAAAADAAMAAAAZACAAAAADAAMAAAAbACAAAAADAAMAAAAcACAAAAADAAMAAAAdACAAAAADAAMAAAAeACAAAAADAAMAAAAfACAAAAADAAMAAAAgACAAAAADAAMAAAAhACAAAAADAAMAAAAaAAAAAAADAAMAAAAbAAAAAAADAAMAAAAcAAAAAAADAAMAAAAdAAAAAAADAAMAAAAeAAAAAAADAAMAAAAfAAAAAAADAAMAAAAgAAAAAAADAAMAAAAhAAAAAAADAAMAAAAiAAAAAAADAAMAAAAjAAAAAAADAAMAAAAkAAAAAAADAAMAAAAlAAAAAAADAAMAAAAmAAAAAAADAAMAAAAnAAAAAAADAAMAAAAoAAAAAAADAAMAAAApAAAAAAADAAMAAAAqAAAAAAADAAMAAAArAAAAAAADAAMAAAArAAEAAAADAAMAAAArAAIAAAADAAMAAAArAAMAAAADAAMAAAArAAQAAAADAAMAAAArAAUAAAADAAMAAAArAAYAAAADAAMAAAArAAcAAAADAAMAAAArAAgAAAADAAMAAAArAAkAAAADAAMAAAArAAoAAAADAAMAAAArAAsAAAADAAMAAAArAAwAAAADAAMAAAArAA0AAAADAAMAAAArAA4AAAADAAMAAAArAA8AAAADAAMAAAArABAAAAADAAMAAAArABIAAAADAAMAAAArABMAAAADAAMAAAArABQAAAADAAMAAAArABUAAAADAAMAAAArABYAAAADAAMAAAArABcAAAADAAMAAAArABgAAAADAAMAAAArABkAAAADAAMAAAArABEAAAADAAMAAAArABoAAAADAAMAAAArABsAAAADAAMAAAArABwAAAADAAMAAAArAB0AAAADAAMAAAArAB4AAAADAAMAAAArAB8AAAADAAMAAAArACAAAAADAAMAAAAqACAAAAADAAMAAAApACAAAAADAAMAAAAoACAAAAADAAMAAAAnACAAAAADAAMAAAAmACAAAAADAAMAAAAlACAAAAADAAMAAAAkACAAAAADAAMAAAAjACAAAAADAAMAAAAiACAAAAADAAMAAAA=")
@@ -675,21 +682,91 @@ tile_set = SubResource("TileSet_h2yge")
 
 [node name="Camera2D" type="Camera2D" parent="." node_paths=PackedStringArray("player1", "player2")]
 position = Vector2(264, 272)
-script = ExtResource("3_1bvp3")
+script = ExtResource("3_hptm8")
 player1 = NodePath("../Player1")
 player2 = NodePath("../Player2")
 min_zoom = 0.5
 max_zoom = 0.7
 
-[node name="Player1" parent="." instance=ExtResource("2_0xm2m")]
+[node name="Player1" parent="." instance=ExtResource("4_d1ilt")]
 position = Vector2(278, 51.00006)
-bomb_scene = ExtResource("2_h2yge")
+animation_frames = ExtResource("5_6iyac")
 
-[node name="Player2" parent="." instance=ExtResource("2_0xm2m")]
+[node name="Player2" parent="." instance=ExtResource("4_d1ilt")]
 position = Vector2(618, 435.00003)
 player_id = 2
-bomb_scene = ExtResource("2_h2yge")
+animation_frames = ExtResource("6_fdnlq")
 
 [node name="Platforma_inquebravel" type="TileMapLayer" parent="."]
 tile_map_data = PackedByteArray("AAAIABsAAAADAAMAAAAJABsAAAADAAMAAAAKABsAAAADAAMAAAALABsAAAADAAMAAAAMABsAAAADAAMAAAANABsAAAADAAMAAAAOABsAAAADAAMAAAAPABsAAAADAAMAAAAQABsAAAADAAMAAAAQABoAAAADAAMAAAAQABkAAAADAAMAAAAQABgAAAADAAMAAAAhABsAAAADAAMAAAAgABsAAAADAAMAAAAfABsAAAADAAMAAAAeABsAAAADAAMAAAAdABsAAAADAAMAAAAcABsAAAADAAMAAAAbABsAAAADAAMAAAAbABoAAAADAAMAAAAbABkAAAADAAMAAAAbABgAAAADAAMAAAADABYAAAADAAMAAAAEABYAAAADAAMAAAAFABYAAAADAAMAAAAGABYAAAADAAMAAAAHABYAAAADAAMAAAAQABMAAAADAAMAAAARABMAAAADAAMAAAASABMAAAADAAMAAAATABMAAAADAAMAAAAgABEAAAADAAMAAAAfABEAAAADAAMAAAAfABAAAAADAAMAAAAfAA8AAAADAAMAAAAjABMAAAADAAMAAAAjABQAAAADAAMAAAAjABUAAAADAAMAAAAjABYAAAADAAMAAAAiABYAAAADAAMAAAAhABYAAAADAAMAAAAgABYAAAADAAMAAAAjABIAAAADAAMAAAAcABAAAAADAAMAAAAbABAAAAADAAMAAAAaABAAAAADAAMAAAAZABAAAAADAAMAAAAYABAAAAADAAMAAAAXABAAAAADAAMAAAAWABAAAAADAAMAAAAVABAAAAADAAMAAAAUABAAAAADAAMAAAATABAAAAADAAMAAAAKAA0AAAADAAMAAAAKAA4AAAADAAMAAAAJAA4AAAADAAMAAAAIAA8AAAADAAMAAAAHAA8AAAADAAMAAAAHABAAAAADAAMAAAADABAAAAADAAMAAAADABEAAAADAAMAAAADABIAAAADAAMAAAAEABIAAAADAAMAAAAFABMAAAADAAMAAAAGABMAAAADAAMAAAAHABMAAAADAAMAAAAJAAgAAAADAAMAAAAJAAkAAAADAAMAAAAKAAkAAAADAAMAAAALAAkAAAADAAMAAAAMAAkAAAADAAMAAAANAAkAAAADAAMAAAAOAAkAAAADAAMAAAAQAAUAAAADAAMAAAARAAUAAAADAAMAAAASAAUAAAADAAMAAAATAAUAAAADAAMAAAATAAQAAAADAAMAAAAUAAQAAAADAAMAAAAVAAQAAAADAAMAAAAiAAMAAAADAAMAAAAjAAMAAAADAAMAAAAkAAQAAAADAAMAAAAlAAQAAAADAAMAAAAcAAgAAAADAAMAAAAdAAgAAAADAAMAAAAeAAgAAAADAAMAAAAfAAgAAAADAAMAAAAgAAgAAAADAAMAAAAhAAgAAAADAAMAAAAiAAgAAAADAAMAAAAjAAgAAAADAAMAAAAkAAgAAAADAAMAAAAlAAgAAAADAAMAAAAmAAgAAAADAAMAAAAWAAoAAAADAAMAAAAXAAoAAAADAAMAAAAYAAoAAAADAAMAAAAZAAoAAAADAAMAAAAaAAoAAAADAAMAAAAaAAsAAAADAAMAAAAIABYAAAADAAMAAAAJABYAAAADAAMAAAAKABYAAAADAAMAAAA=")
 tile_set = SubResource("TileSet_7mycd")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="Player1_UI" parent="CanvasLayer" instance=ExtResource("7_jkdf5")]
+anchors_preset = 15
+anchor_bottom = 1.0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 0.0
+offset_bottom = 0.0
+grow_vertical = 2
+
+[node name="VBoxContainer" parent="CanvasLayer/Player1_UI" index="0"]
+layout_direction = 2
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.01
+anchor_right = 0.1
+offset_right = 20.0
+
+[node name="Label" parent="CanvasLayer/Player1_UI/VBoxContainer" index="0"]
+text = "PLAYER 1"
+
+[node name="Heart1" parent="CanvasLayer/Player1_UI/VBoxContainer/HeartsContainer" index="0"]
+texture = ExtResource("8_wsu2k")
+
+[node name="Heart2" parent="CanvasLayer/Player1_UI/VBoxContainer/HeartsContainer" index="1"]
+texture = ExtResource("8_wsu2k")
+
+[node name="Heart3" parent="CanvasLayer/Player1_UI/VBoxContainer/HeartsContainer" index="2"]
+texture = ExtResource("8_wsu2k")
+
+[node name="CooldownBar" parent="CanvasLayer/Player1_UI/VBoxContainer" index="2"]
+value = 100.0
+fill_mode = 1
+
+[node name="Player2_UI" parent="CanvasLayer" instance=ExtResource("7_jkdf5")]
+anchors_preset = 15
+anchor_bottom = 1.0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 0.0
+offset_bottom = 0.0
+grow_vertical = 2
+
+[node name="VBoxContainer" parent="CanvasLayer/Player2_UI" index="0"]
+layout_direction = 3
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.01
+anchor_right = 0.1
+offset_right = 20.0
+
+[node name="Label" parent="CanvasLayer/Player2_UI/VBoxContainer" index="0"]
+text = "PLAYER 2"
+
+[node name="Heart1" parent="CanvasLayer/Player2_UI/VBoxContainer/HeartsContainer" index="0"]
+texture = ExtResource("8_wsu2k")
+
+[node name="Heart2" parent="CanvasLayer/Player2_UI/VBoxContainer/HeartsContainer" index="1"]
+texture = ExtResource("8_wsu2k")
+
+[node name="Heart3" parent="CanvasLayer/Player2_UI/VBoxContainer/HeartsContainer" index="2"]
+texture = ExtResource("8_wsu2k")
+
+[node name="CooldownBar" parent="CanvasLayer/Player2_UI/VBoxContainer" index="2"]
+value = 100.0
+
+[editable path="CanvasLayer/Player1_UI"]
+[editable path="CanvasLayer/Player2_UI"]
