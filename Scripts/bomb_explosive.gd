@@ -40,8 +40,9 @@ func wrap_position() -> void:
 	
 	if global_position.y > screen_size.y + 50:
 		global_position.y = 25
+		linear_velocity = Vector2.ZERO
 		
-		var push = randf_range(-150.0, 150.0)
+		var push = randf_range(-50.0, 50.0)
 		global_position.x = clamp(global_position.x + push, 0.0, screen_size.x)
 	
 	if global_position.x > screen_size.x + HORIZONTAL_MARGIN:

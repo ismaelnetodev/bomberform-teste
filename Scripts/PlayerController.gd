@@ -81,9 +81,8 @@ func _physics_process(delta: float) -> void:
 	wrap_position()
 	update_cooldown_ui()
 	
-	if Input.is_action_pressed("place_bomb_p" + str(player_id)):
+	if Input.is_action_pressed("place_bomb_p" + str(player_id)) and can_throw:
 		is_charging = true
-		$throw_sound.play()
 		current_throw_force = clamp(current_throw_force + CHARGE_RATE * delta, MIN_THROW_FORCE, MAX_THROW_FORCE)
 		
 	elif Input.is_action_just_released("place_bomb_p" + str(player_id)) and can_throw:
@@ -97,6 +96,8 @@ func _physics_process(delta: float) -> void:
 		can_throw = false
 		start_cooldown()
 
+
+		
 func update_cooldown_ui():
 	if cooldown_timer.is_stopped():
 		cooldown_updated.emit(100)
@@ -116,6 +117,7 @@ func throw_bomb() -> void:
 	var direction = Vector2(1 if facing_right else -1, 0)
 	bomb.throw_force = current_throw_force
 	bomb.LaunchBomb(direction)
+	$throw_sound.play()
 	
 func start_cooldown():
 	can_throw = false
@@ -170,7 +172,7 @@ func wrap_position() -> void:
 		global_position.y = 25
 		velocity.y = 0
 		
-		var push = randf_range(-150.0, 150.0)
+		var push = randf_range(-50.0, 50.0)
 		global_position.x = clamp(global_position.x + push, 0.0, screen_size.x)
 	
 	if global_position.x > screen_size.x + HORIZONTAL_MARGIN:
